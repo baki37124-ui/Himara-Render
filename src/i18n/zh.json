@@ -1,0 +1,122 @@
+{
+  "nav": {
+    "apps": "Himara 应用",
+    "kiosque": "Himara 书亭",
+    "events": "Himara 活动",
+    "evenement": "Himara 活动",
+    "jobs": "Himara 招聘",
+    "emplois": "Himara 招聘",
+    "publish": "发布",
+    "help": "帮助",
+    "faq": "常见问题",
+    "cart": "购物车",
+    "account": "我的账户",
+    "login": "登录",
+    "sellerSpace": "合作伙伴中心",
+    "admin": "管理后台",
+    "searchPlaceholder": "搜索应用、图书、活动门票或职位...",
+    "installApp": "安装应用"
+  },
+  "brand": {
+    "slogan": "l'Okapi du monde"
+  },
+  "pwa": {
+    "installButton": "安装应用",
+    "iosGuide": "在 iPhone 或 iPad 上：点击 Safari 底部的分享图标，然后选择“添加到主屏幕”即可安装 Himara Render。",
+    "updateAvailable": "发现新版本，点击刷新",
+    "dismiss": "稍后"
+  },
+  "banners": {
+    "testMode": "测试 / 沙盒模式 — 不进行真实扣款或发送外部邮件",
+    "offline": "网络已断开 — 离线模式已启用（使用缓存页面）",
+    "backOnline": "网络已恢复 — 正在同步数据"
+  },
+  "common": {
+    "home": "首页",
+    "backToTop": "返回顶部",
+    "noReviews": "暂无评价",
+    "verifiedPurchase": "已验证购买",
+    "verifiedSeller": "认证卖家",
+    "reportContent": "举报内容",
+    "about": "关于我们",
+    "faq": "常见问题",
+    "sitemap": "网站地图",
+    "contact": "联系我们",
+    "privacyCookies": "Cookie 设置",
+    "free": "免费",
+    "copied": "已复制",
+    "retry": "重试",
+    "loading": "加载中…"
+  },
+  "errors": {
+    "notFoundTitle": "页面未找到",
+    "notFoundSubtitle": "您访问的页面在 Himara Render 中不存在或已移动。",
+    "serverErrorTitle": "发生意外错误",
+    "serverErrorSubtitle": "请刷新页面或返回首页。",
+    "reload": "刷新页面",
+    "goHome": "返回首页"
+  },
+  "partner": {
+    "myRevenue": "我的收入",
+    "receivingAccount": "收款账户",
+    "pendingBalance": "待结算",
+    "availableBalance": "可提现",
+    "withdrawnTotal": "已提现",
+    "reservedWithdrawals": "提现处理中",
+    "negativeDebt": "待抵扣余额（退款/争议）",
+    "withdrawBtn": "申请提现",
+    "withdrawAll": "全部提现",
+    "exportCsv": "导出 CSV",
+    "downloadStatement": "PDF 对账单",
+    "notEnoughData": "暂无足够数据生成图表",
+    "simulatorTitle": "发布前透明分成预览",
+    "salePrice": "销售价格",
+    "commissionLabel": "平台服务费",
+    "youReceive": "预计实际到手",
+    "verifyAccountCode": "使用邮件验证码验证"
+  },
+  "sites": {
+    "builderTitle": "在 Himara Render 自由创建网站",
+    "builderSubtitle": "无门槛开放：访客、创作者、企业、学校或社区均可立即创建并发布专属网站。",
+    "publishNow": "立即发布网站",
+    "createdBanner": "您的网站已上线并可公开访问！"
+  },
+  "rgpd": {
+    "title": "个人数据与安全 (GDPR)",
+    "exportJson": "导出全部个人数据 (JSON)",
+    "sessionsTitle": "活跃设备与会话",
+    "revokeSession": "注销此设备",
+    "requestDelete": "预约注销账户",
+    "cancelDelete": "取消注销申请"
+  },
+  "tour": {
+    "skip": "跳过",
+    "next": "下一步",
+    "finish": "完成",
+    "reopen": "功能引导"
+  },
+  "feedback": {
+    "button": "提交反馈",
+    "title": "您的意见很重要",
+    "submit": "发送反馈",
+    "thanks": "感谢您的反馈！我们已收到您的建议。"
+  },
+  "events": {
+    "chooseSeats": "选择座位和门票",
+    "chooseByTier": "按票档选择座位",
+    "presentation": "活动介绍",
+    "practicalInfo": "实用信息",
+    "about": "关于活动",
+    "lineup": "嘉宾与阵容",
+    "cancellationInsurance": "退改保障与官方电子票担保",
+    "venueMapTitle": "交互式场馆分区图",
+    "privateTitle": "Himara 活动空间当前处于私密模式",
+    "privateDesc": "当有活动或门票出售时，仅管理员有权将活动空间设为公开或私密。"
+  },
+  "reviews": {
+    "spaceTitle": "客户评价、留言与赞赏专区",
+    "writeReview": "发表评价",
+    "submitReview": "发布我的评论",
+    "helpful": "有帮助"
+  }
+}

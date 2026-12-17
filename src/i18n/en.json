@@ -1,0 +1,122 @@
+{
+  "nav": {
+    "apps": "Himara App's",
+    "kiosque": "Himara Kiosque",
+    "events": "Himara Events",
+    "evenement": "Himara Events",
+    "jobs": "Himara Jobs",
+    "emplois": "Himara Jobs",
+    "publish": "Publish",
+    "help": "Help",
+    "faq": "FAQ",
+    "cart": "Cart",
+    "account": "My Account",
+    "login": "Sign in",
+    "sellerSpace": "Partner Hub",
+    "admin": "Admin",
+    "searchPlaceholder": "Search an app, book, event ticket or job offer...",
+    "installApp": "Install app"
+  },
+  "brand": {
+    "slogan": "l'Okapi du monde"
+  },
+  "pwa": {
+    "installButton": "Install app",
+    "iosGuide": "On iPhone or iPad: tap the Safari Share icon, then choose \"Add to Home Screen\" to install Himara Render.",
+    "updateAvailable": "A new version is available, refresh",
+    "dismiss": "Later"
+  },
+  "banners": {
+    "testMode": "TEST / SANDBOX MODE — No live charges or external emails active",
+    "offline": "Connection lost — Offline mode active (cached shell)",
+    "backOnline": "Connection restored — Live sync resumed"
+  },
+  "common": {
+    "home": "Home",
+    "backToTop": "Back to top",
+    "noReviews": "No reviews yet",
+    "verifiedPurchase": "Verified purchase",
+    "verifiedSeller": "Verified seller",
+    "reportContent": "Report content",
+    "about": "About",
+    "faq": "FAQ",
+    "sitemap": "Sitemap",
+    "contact": "Contact",
+    "privacyCookies": "Cookie preferences",
+    "free": "Free",
+    "copied": "Copied",
+    "retry": "Retry",
+    "loading": "Loading…"
+  },
+  "errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundSubtitle": "The requested URL could not be found on Himara Render.",
+    "serverErrorTitle": "An unexpected error occurred",
+    "serverErrorSubtitle": "Please reload the page or return to the homepage.",
+    "reload": "Reload page",
+    "goHome": "Back to home"
+  },
+  "partner": {
+    "myRevenue": "My revenue",
+    "receivingAccount": "My receiving account",
+    "pendingBalance": "Pending",
+    "availableBalance": "Available",
+    "withdrawnTotal": "Already withdrawn",
+    "reservedWithdrawals": "Pending withdrawal",
+    "negativeDebt": "Balance owed (refund / dispute)",
+    "withdrawBtn": "Withdraw revenue",
+    "withdrawAll": "Withdraw all",
+    "exportCsv": "Export CSV",
+    "downloadStatement": "PDF Statement",
+    "notEnoughData": "Not enough data to display the chart yet",
+    "simulatorTitle": "Transparent payout preview before publishing",
+    "salePrice": "Sale price",
+    "commissionLabel": "Platform fee",
+    "youReceive": "You receive (estimated net)",
+    "verifyAccountCode": "Verify with email code"
+  },
+  "sites": {
+    "builderTitle": "Create your website freely on Himara Render",
+    "builderSubtitle": "No barriers: visitors, creators, businesses, schools or communities can create and publish their site right away.",
+    "publishNow": "Publish my site now",
+    "createdBanner": "Your site is live and publicly accessible!"
+  },
+  "rgpd": {
+    "title": "My Personal Data & Security (GDPR)",
+    "exportJson": "Export all my data (JSON)",
+    "sessionsTitle": "Active devices & sessions",
+    "revokeSession": "Sign out this device",
+    "requestDelete": "Schedule account deletion",
+    "cancelDelete": "Cancel deletion request"
+  },
+  "tour": {
+    "skip": "Skip",
+    "next": "Next",
+    "finish": "Finish",
+    "reopen": "Guided tour"
+  },
+  "feedback": {
+    "button": "Send feedback",
+    "title": "Your feedback matters",
+    "submit": "Submit feedback",
+    "thanks": "Thank you for your feedback! It has been sent to our team."
+  },
+  "events": {
+    "chooseSeats": "Select tickets",
+    "chooseByTier": "Select your tickets by category",
+    "presentation": "Overview",
+    "practicalInfo": "Practical info",
+    "about": "About",
+    "lineup": "Lineup / Speakers",
+    "cancellationInsurance": "Cancellation protection & Ticket Guarantee",
+    "venueMapTitle": "Interactive venue seating map",
+    "privateTitle": "Himara Events space is currently private",
+    "privateDesc": "Only the Administrator can switch this event space between public and private when events or tickets are available."
+  },
+  "reviews": {
+    "spaceTitle": "Client reviews, comments & appreciation",
+    "writeReview": "Write an appreciation",
+    "submitReview": "Post my review",
+    "helpful": "Helpful"
+  }
+}

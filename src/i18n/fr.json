@@ -1,0 +1,122 @@
+{
+  "nav": {
+    "apps": "Himara App's",
+    "kiosque": "Himara Kiosque",
+    "events": "Himara Événement",
+    "evenement": "Himara Événement",
+    "jobs": "Himara Emplois",
+    "emplois": "Himara Emplois",
+    "publish": "Publier",
+    "help": "Aide",
+    "faq": "FAQ",
+    "cart": "Panier",
+    "account": "Mon compte",
+    "login": "Connexion",
+    "sellerSpace": "Espace partenaire",
+    "admin": "Admin",
+    "searchPlaceholder": "Rechercher une app, un livre, un billet, une offre d'emploi...",
+    "installApp": "Installer l'app"
+  },
+  "brand": {
+    "slogan": "l'Okapi du monde"
+  },
+  "pwa": {
+    "installButton": "Installer l'app",
+    "iosGuide": "Sur iPhone ou iPad : appuyez sur l'icône Partager de Safari puis sélectionnez « Sur l'écran d'accueil » pour installer Himara Render.",
+    "updateAvailable": "Une nouvelle version est disponible, actualiser",
+    "dismiss": "Plus tard"
+  },
+  "banners": {
+    "testMode": "MODE TEST / BAC À SABLE — Aucun paiement réel ni e-mail externe actif",
+    "offline": "Connexion perdue — Mode hors ligne actif (données en cache)",
+    "backOnline": "Connexion rétablie — Synchronisation active"
+  },
+  "common": {
+    "home": "Accueil",
+    "backToTop": "Haut de page",
+    "noReviews": "Aucun avis pour l'instant",
+    "verifiedPurchase": "Achat vérifié",
+    "verifiedSeller": "Vendeur vérifié",
+    "reportContent": "Signaler ce contenu",
+    "about": "À propos",
+    "faq": "FAQ",
+    "sitemap": "Plan du site",
+    "contact": "Contact",
+    "privacyCookies": "Préférences cookies",
+    "free": "Gratuit",
+    "copied": "Copié",
+    "retry": "Réessayer",
+    "loading": "Chargement en cours…"
+  },
+  "errors": {
+    "notFoundTitle": "Page introuvable",
+    "notFoundSubtitle": "L'adresse demandée n'existe pas ou a été déplacée dans l'infrastructure Himara Render.",
+    "serverErrorTitle": "Une erreur inattendue est survenue",
+    "serverErrorSubtitle": "Nos équipes maintiennent le service en ligne. Rechargez la page ou revenez à l'accueil.",
+    "reload": "Recharger la page",
+    "goHome": "Retour à l'accueil"
+  },
+  "partner": {
+    "myRevenue": "Mes revenus",
+    "receivingAccount": "Mon compte de réception",
+    "pendingBalance": "En attente",
+    "availableBalance": "Disponible",
+    "withdrawnTotal": "Déjà retiré",
+    "reservedWithdrawals": "En cours de retrait",
+    "negativeDebt": "Solde à régulariser (remboursement / litige)",
+    "withdrawBtn": "Retirer mes revenus",
+    "withdrawAll": "Tout retirer",
+    "exportCsv": "Exporter CSV",
+    "downloadStatement": "Relevé PDF",
+    "notEnoughData": "Pas assez de données pour afficher le graphique",
+    "simulatorTitle": "Aperçu financier transparent avant publication",
+    "salePrice": "Prix de vente",
+    "commissionLabel": "Commission plateforme",
+    "youReceive": "Vous recevez (net estimé)",
+    "verifyAccountCode": "Valider avec le code reçu par e-mail"
+  },
+  "sites": {
+    "builderTitle": "Créer librement votre site sur Himara Render",
+    "builderSubtitle": "Aucune restriction : visiteurs, créateurs, entreprises, écoles ou églises peuvent créer et publier leur site instantanément.",
+    "publishNow": "Publier mon site maintenant",
+    "createdBanner": "Votre site est publié et accessible immédiatement !"
+  },
+  "rgpd": {
+    "title": "Mes données personnelles & Sécurité (RGPD)",
+    "exportJson": "Exporter toutes mes données (JSON)",
+    "sessionsTitle": "Appareils et sessions actifs",
+    "revokeSession": "Déconnecter cet appareil",
+    "requestDelete": "Programmer la suppression de mon compte",
+    "cancelDelete": "Annuler la demande de suppression"
+  },
+  "tour": {
+    "skip": "Ignorer",
+    "next": "Suivant",
+    "finish": "Terminer",
+    "reopen": "Visite guidée"
+  },
+  "feedback": {
+    "button": "Donner votre avis",
+    "title": "Votre avis compte",
+    "submit": "Envoyer mon retour",
+    "thanks": "Merci pour votre retour ! Il a bien été transmis à l'équipe."
+  },
+  "events": {
+    "chooseSeats": "Choisir ses places",
+    "chooseByTier": "Choisissez vos places par tarif",
+    "presentation": "Présentation",
+    "practicalInfo": "Infos pratiques",
+    "about": "À propos",
+    "lineup": "Distribution / Intervenants",
+    "cancellationInsurance": "Assurance annulation & Garantie Billet",
+    "venueMapTitle": "Plan interactif de la salle",
+    "privateTitle": "Espace Himara Événement en accès privé",
+    "privateDesc": "Seul l'Administrateur peut rendre cet espace public ou privé lorsque des événements ou billets sont proposés."
+  },
+  "reviews": {
+    "spaceTitle": "Espace avis, commentaires & appréciations clients",
+    "writeReview": "Laisser une appréciation",
+    "submitReview": "Publier mon commentaire",
+    "helpful": "Utile"
+  }
+}
