@@ -1,0 +1,281 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Filet de sécurité global (Refus par défaut)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Primitives de sécurité
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isVerifiedOwner(uid) {
+      return isEmailVerified() && isValidId(uid) && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isEmailVerified() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'himaragroup01@gmail.com'
+      );
+    }
+
+    // 3. Validateurs stricts (Validation Blueprints)
+    function isValidClientWorkspace(data, uid) {
+      return data.keys().hasAll(['uid', 'displayName', 'accountStatus', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'accountStatus', 'createdAt', 'updatedAt'])
+        && data.uid == uid
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && data.accountStatus in ['actif', 'suspendu']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidClientPrivateProfile(data, uid) {
+      return data.keys().hasAll(['ownerId', 'email', 'phone', 'companyName', 'countryCity', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'email', 'phone', 'companyName', 'countryCity', 'createdAt', 'updatedAt'])
+        && data.ownerId == uid
+        && data.email is string && data.email.size() <= 160
+        && data.phone is string && data.phone.size() <= 40
+        && data.companyName is string && data.companyName.size() <= 120
+        && data.countryCity is string && data.countryCity.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidClientSite(data, uid) {
+      return data.keys().hasAll(['ownerId', 'name', 'slug', 'templateId', 'status', 'customDomain', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'name', 'slug', 'templateId', 'status', 'customDomain', 'createdAt', 'updatedAt'])
+        && data.ownerId == uid
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.slug is string && data.slug.size() >= 2 && data.slug.size() <= 64 && data.slug.matches('^[a-z0-9\\-]+$')
+        && data.templateId in ['boutique', 'portfolio', 'eglise', 'entreprise', 'restaurant', 'ecole', 'evenement']
+        && data.status in ['brouillon', 'en_attente', 'valide', 'suspendu']
+        && data.customDomain is string && data.customDomain.size() <= 160
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidClientDomain(data, uid) {
+      return data.keys().hasAll(['ownerId', 'domainName', 'extension', 'status', 'expiresAtIso', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'domainName', 'extension', 'status', 'expiresAtIso', 'createdAt', 'updatedAt'])
+        && data.ownerId == uid
+        && data.domainName is string && data.domainName.size() >= 3 && data.domainName.size() <= 160
+        && data.extension is string && data.extension.size() >= 2 && data.extension.size() <= 20
+        && data.status in ['en_attente', 'actif', 'expire', 'suspendu']
+        && data.expiresAtIso is string && data.expiresAtIso.size() <= 40
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidClientEmail(data, uid) {
+      return data.keys().hasAll(['ownerId', 'address', 'domainName', 'status', 'expiresAtIso', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'address', 'domainName', 'status', 'expiresAtIso', 'createdAt', 'updatedAt'])
+        && data.ownerId == uid
+        && data.address is string && data.address.size() >= 3 && data.address.size() <= 160
+        && data.domainName is string && data.domainName.size() >= 3 && data.domainName.size() <= 160
+        && data.status in ['en_attente', 'actif', 'suspendu']
+        && data.expiresAtIso is string && data.expiresAtIso.size() <= 40
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidClientOrder(data, uid) {
+      return data.keys().hasAll(['ownerId', 'serviceType', 'targetLabel', 'note', 'status', 'expiresAtIso', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'serviceType', 'targetLabel', 'note', 'status', 'expiresAtIso', 'createdAt', 'updatedAt'])
+        && data.ownerId == uid
+        && data.serviceType in ['domaine', 'email', 'site', 'hebergement', 'pack']
+        && data.targetLabel is string && data.targetLabel.size() >= 1 && data.targetLabel.size() <= 160
+        && data.note is string && data.note.size() <= 1000
+        && data.status in ['recue', 'en_attente_de_paiement', 'payee', 'livree', 'annulee']
+        && data.expiresAtIso is string && data.expiresAtIso.size() <= 40
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidClientTicket(data, uid) {
+      return data.keys().hasAll(['ownerId', 'subject', 'category', 'message', 'status', 'adminReply', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'subject', 'category', 'message', 'status', 'adminReply', 'createdAt', 'updatedAt'])
+        && data.ownerId == uid
+        && data.subject is string && data.subject.size() >= 3 && data.subject.size() <= 120
+        && data.category in ['domaine', 'email', 'site', 'hebergement', 'facturation', 'autre']
+        && data.message is string && data.message.size() >= 10 && data.message.size() <= 1500
+        && data.status in ['ouvert', 'en_cours', 'resolu']
+        && data.adminReply is string && data.adminReply.size() <= 1500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 4. Règles des collections
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isVerifiedOwner(adminUid) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin() && isValidId(adminUid);
+    }
+
+    match /himara_edifice/{docId} {
+      allow get: if isAdmin() && isValidId(docId);
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin() && isValidId(docId);
+    }
+
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow list, write: if false;
+    }
+
+    match /render_clients/{clientUid} {
+      allow get: if isValidId(clientUid) && (isVerifiedOwner(clientUid) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedOwner(clientUid)
+        && isValidClientWorkspace(incoming(), clientUid)
+        && incoming().accountStatus == 'actif'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn() && isValidId(clientUid)
+        && isValidClientWorkspace(incoming(), clientUid)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isVerifiedOwner(clientUid)
+            && existing().accountStatus == 'actif'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(clientUid);
+
+      match /private/{docId} {
+        allow get: if docId == 'profile' && isValidId(clientUid) && (isVerifiedOwner(clientUid) || isAdmin());
+        allow list: if isAdmin();
+        allow create: if docId == 'profile'
+          && isVerifiedOwner(clientUid)
+          && exists(/databases/$(database)/documents/render_clients/$(clientUid))
+          && isValidClientPrivateProfile(incoming(), clientUid)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if docId == 'profile'
+          && isSignedIn() && isValidId(clientUid)
+          && isValidClientPrivateProfile(incoming(), clientUid)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() ||
+            (
+              isVerifiedOwner(clientUid)
+              && get(/databases/$(database)/documents/render_clients/$(clientUid)).data.accountStatus == 'actif'
+              && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'phone', 'companyName', 'countryCity', 'updatedAt'])
+            )
+          );
+        allow delete: if isAdmin() && isValidId(clientUid) && docId == 'profile';
+      }
+
+      match /sites/{siteId} {
+        allow get: if isValidId(clientUid) && isValidId(siteId) && (isVerifiedOwner(clientUid) || isAdmin());
+        allow list: if isValidId(clientUid) && ((isEmailVerified() && resource.data.ownerId == request.auth.uid) || isAdmin());
+        allow create: if isVerifiedOwner(clientUid) && isValidId(siteId)
+          && exists(/databases/$(database)/documents/render_clients/$(clientUid))
+          && isValidClientSite(incoming(), clientUid)
+          && incoming().status == 'brouillon'
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isSignedIn() && isValidId(clientUid) && isValidId(siteId)
+          && isValidClientSite(incoming(), clientUid)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() ||
+            (
+              isVerifiedOwner(clientUid)
+              && existing().status != 'suspendu'
+              && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'slug', 'templateId', 'customDomain', 'updatedAt'])
+            )
+          );
+        allow delete: if isAdmin() && isValidId(clientUid) && isValidId(siteId);
+      }
+
+      match /domains/{domainId} {
+        allow get: if isValidId(clientUid) && isValidId(domainId) && (isVerifiedOwner(clientUid) || isAdmin());
+        allow list: if isValidId(clientUid) && ((isEmailVerified() && resource.data.ownerId == request.auth.uid) || isAdmin());
+        allow create, update: if isAdmin() && isValidId(clientUid) && isValidId(domainId)
+          && isValidClientDomain(incoming(), clientUid);
+        allow delete: if isAdmin() && isValidId(clientUid) && isValidId(domainId);
+      }
+
+      match /emails/{emailId} {
+        allow get: if isValidId(clientUid) && isValidId(emailId) && (isVerifiedOwner(clientUid) || isAdmin());
+        allow list: if isValidId(clientUid) && ((isEmailVerified() && resource.data.ownerId == request.auth.uid) || isAdmin());
+        allow create, update: if isAdmin() && isValidId(clientUid) && isValidId(emailId)
+          && isValidClientEmail(incoming(), clientUid);
+        allow delete: if isAdmin() && isValidId(clientUid) && isValidId(emailId);
+      }
+
+      match /orders/{orderId} {
+        allow get: if isValidId(clientUid) && isValidId(orderId) && (isVerifiedOwner(clientUid) || isAdmin());
+        allow list: if isValidId(clientUid) && ((isEmailVerified() && resource.data.ownerId == request.auth.uid) || isAdmin());
+        allow create: if isVerifiedOwner(clientUid) && isValidId(orderId)
+          && exists(/databases/$(database)/documents/render_clients/$(clientUid))
+          && get(/databases/$(database)/documents/render_clients/$(clientUid)).data.accountStatus == 'actif'
+          && isValidClientOrder(incoming(), clientUid)
+          && incoming().status == 'recue'
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isAdmin() && isValidId(clientUid) && isValidId(orderId)
+          && isValidClientOrder(incoming(), clientUid)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time;
+        allow delete: if isAdmin() && isValidId(clientUid) && isValidId(orderId);
+      }
+
+      match /tickets/{ticketId} {
+        allow get: if isValidId(clientUid) && isValidId(ticketId) && (isVerifiedOwner(clientUid) || isAdmin());
+        allow list: if isValidId(clientUid) && ((isEmailVerified() && resource.data.ownerId == request.auth.uid) || isAdmin());
+        allow create: if isVerifiedOwner(clientUid) && isValidId(ticketId)
+          && exists(/databases/$(database)/documents/render_clients/$(clientUid))
+          && get(/databases/$(database)/documents/render_clients/$(clientUid)).data.accountStatus == 'actif'
+          && isValidClientTicket(incoming(), clientUid)
+          && incoming().status == 'ouvert'
+          && incoming().adminReply == ''
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isSignedIn() && isValidId(clientUid) && isValidId(ticketId)
+          && isValidClientTicket(incoming(), clientUid)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() ||
+            (
+              isVerifiedOwner(clientUid)
+              && existing().status != 'resolu'
+              && incoming().diff(existing()).affectedKeys().hasOnly(['message', 'updatedAt'])
+            )
+          );
+        allow delete: if isAdmin() && isValidId(clientUid) && isValidId(ticketId);
+      }
+    }
+  }
+}

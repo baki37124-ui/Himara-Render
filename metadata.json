@@ -1,0 +1,6 @@
+{
+  "name": "Himara Render — Infrastructure, App's, Kiosque, Événement & Emplois",
+  "description": "Infrastructure officielle Himara Render (Domaines, Sites, Hébergement, E-mail pro, SSL) intégrant directement Himara App's, Himara Kiosque, Himara Événement et Himara Emplois, avec reçus QR, chartes PDF et publication VVIP Promax.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,155 @@
+{
+  "entities": {
+    "RenderClientWorkspace": {
+      "title": "RenderClientWorkspace",
+      "description": "Public-safe client workspace metadata isolated by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "accountStatus": { "type": "string", "enum": ["actif", "suspendu"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "RenderClientPrivateProfile": {
+      "title": "RenderClientPrivateProfile",
+      "description": "Isolated PII profile (email, phone, company, city) strictly restricted to account owner and admin.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "companyName": { "type": "string", "maxLength": 120 },
+        "countryCity": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "email", "phone", "companyName", "countryCity", "createdAt", "updatedAt"]
+    },
+    "RenderClientSite": {
+      "title": "RenderClientSite",
+      "description": "Client website record served on /sites/slug.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "templateId": { "type": "string", "enum": ["boutique", "portfolio", "eglise", "entreprise", "restaurant", "ecole", "evenement"] },
+        "status": { "type": "string", "enum": ["brouillon", "en_attente", "valide", "suspendu"] },
+        "customDomain": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "slug", "templateId", "status", "customDomain", "createdAt", "updatedAt"]
+    },
+    "RenderClientDomain": {
+      "title": "RenderClientDomain",
+      "description": "Client domain asset tracked in Client Space.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "domainName": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "extension": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "status": { "type": "string", "enum": ["en_attente", "actif", "expire", "suspendu"] },
+        "expiresAtIso": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "domainName", "extension", "status", "expiresAtIso", "createdAt", "updatedAt"]
+    },
+    "RenderClientEmail": {
+      "title": "RenderClientEmail",
+      "description": "Client professional email mailbox tracked in Client Space.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "address": { "type": "string", "format": "email", "maxLength": 160 },
+        "domainName": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "status": { "type": "string", "enum": ["en_attente", "actif", "suspendu"] },
+        "expiresAtIso": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "address", "domainName", "status", "expiresAtIso", "createdAt", "updatedAt"]
+    },
+    "RenderClientOrder": {
+      "title": "RenderClientOrder",
+      "description": "Phase 1 manual order request controlled exclusively by admin status transitions.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serviceType": { "type": "string", "enum": ["domaine", "email", "site", "hebergement", "pack"] },
+        "targetLabel": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "note": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["recue", "en_attente_de_paiement", "payee", "livree", "annulee"] },
+        "expiresAtIso": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "serviceType", "targetLabel", "note", "status", "expiresAtIso", "createdAt", "updatedAt"]
+    },
+    "RenderClientTicket": {
+      "title": "RenderClientTicket",
+      "description": "Client support assistance request isolated per owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["domaine", "email", "site", "hebergement", "facturation", "autre"] },
+        "message": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["ouvert", "en_cours", "resolu"] },
+        "adminReply": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "category", "message", "status", "adminReply", "createdAt", "updatedAt"]
+    },
+    "AdminRoleRecord": {
+      "title": "AdminRoleRecord",
+      "description": "Trusted RBAC admin registry document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRoleRecord" },
+      "description": "Trusted administrator lookup collection."
+    },
+    "/render_clients/{clientUid}": {
+      "schema": { "$ref": "#/entities/RenderClientWorkspace" },
+      "description": "Isolated client workspace root keyed by Firebase Auth UID."
+    },
+    "/render_clients/{clientUid}/private/{docId}": {
+      "schema": { "$ref": "#/entities/RenderClientPrivateProfile" },
+      "description": "PII-isolated private profile documents for a client."
+    },
+    "/render_clients/{clientUid}/sites/{siteId}": {
+      "schema": { "$ref": "#/entities/RenderClientSite" },
+      "description": "Websites belonging strictly to clientUid."
+    },
+    "/render_clients/{clientUid}/domains/{domainId}": {
+      "schema": { "$ref": "#/entities/RenderClientDomain" },
+      "description": "Domain registrations/requests belonging strictly to clientUid."
+    },
+    "/render_clients/{clientUid}/emails/{emailId}": {
+      "schema": { "$ref": "#/entities/RenderClientEmail" },
+      "description": "Professional mailboxes belonging strictly to clientUid."
+    },
+    "/render_clients/{clientUid}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/RenderClientOrder" },
+      "description": "Phase 1 manual order requests belonging to clientUid."
+    },
+    "/render_clients/{clientUid}/tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/RenderClientTicket" },
+      "description": "Support tickets submitted by clientUid."
+    }
+  }
+}

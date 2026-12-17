@@ -1,0 +1,16 @@
+# ==============================================================================
+# OPTION CLOUDFLARE WORKERS / PAGES (PASSERELLE EDGE VERS BACKEND RENDER / VPS)
+# Documentation complète dans docs/DEPLOYMENT_AND_PLAYSTORE_GUIDE.md
+# ==============================================================================
+name = "himara-edge-gateway"
+main = "cloudflare/worker-proxy.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Remplacez par l'URL HTTPS réelle de votre serveur Node/Express déployé sur Render ou VPS
+UPSTREAM_ORIGIN = "https://himara-boutique.onrender.com"
+
+# Optionnel : activez un bucket Cloudflare R2 pour l'hébergement de fichiers/médias
+# [[r2_buckets]]
+# binding = "HIMARA_R2_BUCKET"
+# bucket_name = "himara-media"
